@@ -85,7 +85,7 @@ df_annotated <- data %>% gather("GMGI Sample ID", "Rel_Ab", 4:last_col()) %>%
   left_join(., metadata, by = "GMGI Sample ID")
 ```
 
-Adding any common names that are new to this project
+#### Adding any common names that are new to this project
 
 ``` r
 ## bringing in common names information for those not in our db

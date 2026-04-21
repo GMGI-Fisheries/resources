@@ -530,6 +530,7 @@ nextflow run nf-core/ampliseq -resume \
    --max_len_asv 330 \
    --dada_ref_tax_custom ${assignTaxonomy} \
    --dada_assign_taxlevels ${taxlevels} \
+   --skip_dada_addspecies \
    --sample_inference pseudo \
    --ignore_failed_trimming
 ```
@@ -596,8 +597,8 @@ Create slurm script: `nano 05-blast_NCBI.sh`. Copy below script into file and sa
 #SBATCH --nodes=1
 #SBATCH --time=20:00:00
 #SBATCH --job-name=tax_ID
-#SBATCH --mem=30GB
-#SBATCH --ntasks=12
+#SBATCH --mem=20GB
+#SBATCH --ntasks=2
 #SBATCH --cpus-per-task=2
 
 ### USER TO-DO ### 
@@ -687,7 +688,7 @@ Create slurm script: `nano 07-LCA.sh`. Copy below script into file and save (Ctr
 #SBATCH --nodes=1
 #SBATCH --time=20:00:00
 #SBATCH --job-name=LCA
-#SBATCH --mem=10GB
+#SBATCH --mem=1GB
 #SBATCH --ntasks=2
 #SBATCH --cpus-per-task=2
 
