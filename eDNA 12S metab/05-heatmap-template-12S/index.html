@@ -787,6 +787,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Load data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-any-common-names-that-are-new-to-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Adding any common names that are new to this project
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1390,6 +1405,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Load data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-any-common-names-that-are-new-to-this-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Adding any common names that are new to this project
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1504,7 +1534,7 @@ manuscript/report.</p>
 <span class="w">  </span><span class="nf">left_join</span><span class="p">(</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="n">taxlevels</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Species_name&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">%&gt;%</span>
 <span class="w">  </span><span class="nf">left_join</span><span class="p">(</span><span class="n">.</span><span class="p">,</span><span class="w"> </span><span class="n">metadata</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;GMGI Sample ID&quot;</span><span class="p">)</span>
 </code></pre></div>
-<p>Adding any common names that are new to this project</p>
+<h4 id="adding-any-common-names-that-are-new-to-this-project">Adding any common names that are new to this project</h4>
 <div class="highlight"><pre><span></span><code><span class="c1">## bringing in common names information for those not in our db</span>
 <span class="n">commonNames_annotated</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_xlsx</span><span class="p">(</span><span class="s">&quot;docs/eDNA 12S metab/example_output/Taxonomic_assignments/CommonNames_required_edited.xlsx&quot;</span><span class="p">)</span>
 
