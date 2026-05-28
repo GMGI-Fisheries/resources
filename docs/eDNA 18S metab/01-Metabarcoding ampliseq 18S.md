@@ -369,11 +369,11 @@ Update ampliseq workflow if needed: `nextflow pull nf-core/ampliseq`.
 
 Create slurm script: `nano 04-ampliseq.sh`. Copy below script into file and save (Ctrl+X; Y; Enter). You'll notice that `/projects/gmgi/Fisheries/scripts/	ampliseq_minBoot.config` is used as a custom config file. This file will set minBoot=80 instead of 50 to reflect a more conservative taxonomic assignment. 
 
-Set `trunclenf` and `trunclenr` based on data quality. Set job name as desired, I use the format `ampliseq_<project>_<marker>`. Our in-house MiSeq i100 data has been extremely high quality and 250 could be used for trimming. 
-
-Either `pr2` or `pr2=<v#>` can be used in the ref taxonomy flag. Ensure the most recent version of pr2 is being used. 
-
-*`skip_summary_report_fastqc` is being used right now because this version of ampliseq has a bug in the summary report creation step.* 
+Parameters:  
+- Set `trunclenf` and `trunclenr` based on data quality. Set job name as desired, I use the format `ampliseq_<project>_<marker>`. Our in-house MiSeq i100 data has been extremely high quality and 250 could be used for trimming.   
+- Either `pr2` or `pr2=<v#>` can be used in the ref taxonomy flag. Ensure the most recent version of pr2 is being used. 
+- Recommended: `--binned_quality` is used for MiSeq i100 computer softwares. MiSeq i100 CS v1.0 = `2,12,24,38`, MiSeq i100 CS v1.1+ = `2,9,23,38`, NovaSeq X/X Plus v1.3 `2,9,24,40`.     
+- *`skip_summary_report_fastqc` is being used right now because this version of ampliseq has a bug in the summary report creation step.* 
 
 `04-ampliseq_16S.sh`: 
 
@@ -418,7 +418,8 @@ nextflow run nf-core/ampliseq -resume \
    --ignore_empty_input_files \
    --dada_ref_taxonomy pr2 \
    --dada_assign_taxlevels ${taxlevels} \
-   --skip_summary_report_fastqc true
+   --skip_summary_report_fastqc true \
+   --binned_quality 2,9,23,38
 ```
 
 To run:   

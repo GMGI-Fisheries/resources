@@ -484,7 +484,9 @@ Update ampliseq workflow if needed: `nextflow pull nf-core/ampliseq`.
 
 Create slurm script: `nano 04-ampliseq.sh`. Copy below script into file and save (Ctrl+X; Y; Enter).
 
-Set `trunclenf` and `trunclenr` based on data quality. 
+Parameters:  
+- Set `trunclenf` and `trunclenr` based on data quality. 
+- Recommended: `--binned_quality` is used for MiSeq i100 computer softwares. MiSeq i100 CS v1.0 = `2,12,24,38`, MiSeq i100 CS v1.1+ = `2,9,23,38`, NovaSeq X/X Plus v1.3 `2,9,24,40`.  
 
 ```
 #!/bin/bash
@@ -532,7 +534,8 @@ nextflow run nf-core/ampliseq -resume \
    --dada_assign_taxlevels ${taxlevels} \
    --skip_dada_addspecies \
    --sample_inference pseudo \
-   --ignore_failed_trimming
+   --ignore_failed_trimming \
+   --binned_quality 2,9,23,38
 ```
 
 To run:   
