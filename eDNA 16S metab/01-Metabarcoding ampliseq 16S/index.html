@@ -2032,9 +2032,11 @@ sample_list %&gt;% write.csv(&quot;/projects/gmgi/example/16S/metadata/sampleshe
 <h3 id="run-nf-coreampliseq-cutadapt-dada2">Run nf-core/ampliseq (Cutadapt &amp; DADA2)</h3>
 <p>Update ampliseq workflow if needed: <code>nextflow pull nf-core/ampliseq</code>. </p>
 <p>Create slurm script: <code>nano 04-ampliseq.sh</code>. Copy below script into file and save (Ctrl+X; Y; Enter). You'll notice that <code>/projects/gmgi/Fisheries/scripts/  ampliseq_minBoot.config</code> is used as a custom config file. This file will set minBoot=80 instead of 50 to reflect a more conservative taxonomic assignment. </p>
-<p>Set <code>trunclenf</code> and <code>trunclenr</code> based on data quality. Set job name as desired, I use the format <code>ampliseq_&lt;project&gt;_&lt;marker&gt;</code>. Our in-house MiSeq i100 data has been extremely high quality and 250 could be used for trimming. </p>
-<p>Either <code>silva</code> or <code>silva=138.2</code> can be used in the ref taxonomy flag. Ensure the most recent version of silva is being used. </p>
-<p><em><code>skip_summary_report_fastqc</code> is being used right now because this version of ampliseq has a bug in the summary report creation step.</em> </p>
+<p>Parameters:<br />
+- Set <code>trunclenf</code> and <code>trunclenr</code> based on data quality. Set job name as desired, I use the format <code>ampliseq_&lt;project&gt;_&lt;marker&gt;</code>. Our in-house MiSeq i100 data has been extremely high quality and 250 could be used for trimming. <br />
+- Either <code>silva</code> or <code>silva=138.2</code> can be used in the ref taxonomy flag. Ensure the most recent version of silva is being used. <br />
+- Recommended: <code>--binned_quality</code> is used for MiSeq i100 computer softwares. MiSeq i100 CS v1.0 = <code>2,12,24,38</code>, MiSeq i100 CS v1.1+ = <code>2,9,23,38</code>, NovaSeq X/X Plus v1.3 <code>2,9,24,40</code>. <br />
+- <em><code>skip_summary_report_fastqc</code> is being used right now because this version of ampliseq has a bug in the summary report creation step.</em> </p>
 <p><code>04-ampliseq_16S.sh</code>: </p>
 <div class="highlight"><pre><span></span><code>#!/bin/bash
 #SBATCH --error=output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
@@ -2076,7 +2078,8 @@ nextflow run nf-core/ampliseq -resume \
    --ignore_failed_trimming \
    --dada_ref_taxonomy silva=138.2 \
    --dada_assign_taxlevels ${taxlevels} \
-   --skip_summary_report_fastqc true
+   --skip_summary_report_fastqc true \
+   --binned_quality 2,9,23,38
 </code></pre></div>
 <p>To run: <br />
 - <code>sbatch 04-ampliseq.sh</code> </p>

@@ -1845,8 +1845,8 @@ nextflow pull nf-core/ampliseq
 <p>Background information on <a href="https://hbctraining.github.io/Intro-to-rnaseq-hpc-salmon-flipped/lessons/05_qc_running_fastqc_interactively.html">FASTQC</a>. For eDNA files, this program is extremely quick. Expect &lt;10 seconds per sample when running in an array. </p>
 <p><code>01-fastqc.sh</code>: </p>
 <div class="highlight"><pre><span></span><code>#!/bin/bash
-#SBATCH --error=output/fastqc_output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
-#SBATCH --output=output/fastqc_output/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
+#SBATCH --error=logs/fastqc_output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
+#SBATCH --output=logs/fastqc_output/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
 #SBATCH --partition=short
 #SBATCH --nodes=1
 #SBATCH --time=4:00:00
@@ -1956,8 +1956,8 @@ mv INS2-FS-0011_S284_L001_R2_001.fastq.gz outliers/
 <p>The input to the below .sh is a txt file with a single column with no header that lists the full path of each fastq file to subset.</p>
 <p><code>02-outlier.sh</code></p>
 <div class="highlight"><pre><span></span><code>#!/bin/bash
-#SBATCH --error=output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
-#SBATCH --output=output/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
+#SBATCH --error=logs/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
+#SBATCH --output=logs/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
 #SBATCH --partition=short
 #SBATCH --nodes=1
 #SBATCH --time=4:00:00
@@ -2111,16 +2111,15 @@ sample_list &lt;- sample_list[,c(2,1,3)]
 sample_list %&gt;% write.csv(&quot;/samplesheet.csv&quot;, 
                           row.names=FALSE, quote = FALSE)
 </code></pre></div>
-<p>Path example:  <br />
-- ""</p>
 <h3 id="run-nf-coreampliseq-cutadapt-dada2">Run nf-core/ampliseq (Cutadapt &amp; DADA2)</h3>
 <p>Update ampliseq workflow if needed: <code>nextflow pull nf-core/ampliseq</code>. </p>
 <p><em>Important to confirm that the samplesheet.csv you're using includes the subsetted fastq files (if any).</em> </p>
+<p>Recommended: <code>--binned_quality</code> is used for MiSeq i100 computer softwares. MiSeq i100 CS v1.0 = <code>2,12,24,38</code>, MiSeq i100 CS v1.1+ = <code>2,9,23,38</code>, NovaSeq X/X Plus v1.3 <code>2,9,24,40</code>. </p>
 <p>Below script is set for Riaz primers:</p>
 <p><code>03b-ampliseq.sh</code>:</p>
 <div class="highlight"><pre><span></span><code>#!/bin/bash
-#SBATCH --error=output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
-#SBATCH --output=output/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
+#SBATCH --error=logs/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
+#SBATCH --output=logs/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
 #SBATCH --partition=short
 #SBATCH --nodes=1
 #SBATCH --time=20:00:00
@@ -2157,7 +2156,8 @@ nextflow run nf-core/ampliseq -resume \
    --max_len_asv 115 \
    --sample_inference pseudo \
    --skip_taxonomy \
-   --ignore_failed_trimming
+   --ignore_failed_trimming \
+   --binned_quality 2,9,23,38
 </code></pre></div>
 <p>To run: <br />
 - <code>sbatch 03b-ampliseq.sh</code> </p>
@@ -2318,8 +2318,8 @@ cp names.dmp nodes.dmp delnodes.dmp merged.dmp $HOME/.taxonkit
 </code></pre></div>
 <p><code>04-taxonomicID.sh</code>: </p>
 <div class="highlight"><pre><span></span><code>#!/bin/bash
-#SBATCH --error=output/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
-#SBATCH --output=output/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
+#SBATCH --error=logs/&quot;%x_error.%j&quot; #if your job fails, the error report will be put in this file
+#SBATCH --output=logs/&quot;%x_output.%j&quot; #once your job is completed, any final job report comments will be put in this file
 #SBATCH --partition=short
 #SBATCH --nodes=1
 #SBATCH --time=20:00:00
@@ -2373,6 +2373,17 @@ awk -F $&#39;\t&#39; &#39;{ print $4}&#39; ${out}/BLASTResults_NCBI.txt | sort -
 
 ## annotating taxid with full taxonomic classification
 cat ${out}/NCBI_sp.txt | ${taxonkit}/taxonkit reformat -I 1 -r &quot;Unassigned&quot; &gt; ${out}/NCBI_taxassigned.txt
+
+############################
+
+echo &quot;Mitofish FASTA version:&quot;
+basename $(ls ${mito}/*.fasta)
+
+echo &quot;GMGI FASTA version:&quot;
+basename $(ls ${gmgi}/*.fasta)
+
+echo &quot;NCBI nt database info:&quot;
+blastdbcmd -db ${ncbi}/nt -info
 </code></pre></div>
 <p>To run:<br />
 - <code>sbatch 04-taxonomicID.sh</code> </p>
